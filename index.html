@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أنظمة التدريب والتغذية الذكية</title>
+  <meta name="description" content="دليل عربي تفاعلي لأنظمة التدريب، حساب السعرات، التنشيف، احتباس الماء، وتمارين القوة الأساسية." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #090a0d;
+      --bg-2: #111318;
+      --panel: #151820;
+      --panel-2: #1b1f28;
+      --text: #f5f7fb;
+      --muted: #aeb6c4;
+      --soft: #747e90;
+      --accent: #ff6a00;
+      --accent-2: #ff9b45;
+      --green: #25d07d;
+      --blue: #37a2ff;
+      --red: #ff4d5e;
+      --yellow: #ffd166;
+      --purple: #a855f7;
+      --line: rgba(255, 255, 255, .1);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+      --radius: 8px;
+      --nav-h: 72px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(255, 106, 0, .18), transparent 34rem),
+        radial-gradient(circle at 92% 12%, rgba(55, 162, 255, .10), transparent 30rem),
+        linear-gradient(180deg, #07080b 0%, var(--bg) 38%, #0d0f14 100%);
+      color: var(--text);
+      line-height: 1.85;
+      overflow-x: hidden;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(9, 10, 13, .78);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand i {
+      color: var(--accent);
+      font-size: 1.45rem;
+      filter: drop-shadow(0 0 14px rgba(255, 106, 0, .55));
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 12px;
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: .92rem;
+      transition: color .2s ease, background .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background: rgba(255, 106, 0, .13);
+    }
+
+    .hamburger {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .04);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 100svh;
+      padding: calc(var(--nav-h) + 56px) 0 56px;
+      display: grid;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(9, 10, 13, .98), rgba(9, 10, 13, .70), rgba(9, 10, 13, .94)),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85") center/cover;
+      z-index: -2;
+      transform: scale(1.03);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 40%;
+      background: linear-gradient(0deg, var(--bg), transparent);
+      z-index: -1;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255, 106, 0, .28);
+      border-radius: 999px;
+      color: #ffd6b7;
+      background: rgba(255, 106, 0, .09);
+      font-weight: 700;
+      font-size: .9rem;
+      margin-bottom: 18px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 880px;
+      font-size: clamp(2.3rem, 6vw, 5.6rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      font-weight: 900;
+    }
+
+    .accent {
+      color: var(--accent);
+      text-shadow: 0 0 32px rgba(255, 106, 0, .42);
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      color: #d8dde8;
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 800;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    }
+
+    .btn-primary {
+      color: #160b03;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 18px 45px rgba(255, 106, 0, .26);
+    }
+
+    .btn-ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, .06);
+      border-color: rgba(255, 255, 255, .13);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      max-width: 690px;
+    }
+
+    .stat {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17, 19, 24, .72);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--accent-2);
+      font-size: 1.6rem;
+      line-height: 1.2;
+      margin-bottom: 5px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .coach-card {
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      background: linear-gradient(180deg, rgba(27, 31, 40, .94), rgba(15, 17, 22, .86));
+      box-shadow: var(--shadow);
+      padding: 22px;
+      transform: translateY(18px);
+    }
+
+    .coach-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .coach-list {
+      display: grid;
+      gap: 12px;
+      padding: 0;
+      margin: 20px 0 0;
+      list-style: none;
+    }
+
+    .coach-list li {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 11px;
+      align-items: start;
+      color: #dbe1ed;
+    }
+
+    .coach-list i {
+      width: 34px;
+      height: 34px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--accent);
+      background: rgba(255, 106, 0, .12);
+    }
+
+    section {
+      padding: 82px 0;
+      position: relative;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 30px;
+      max-width: 840px;
+    }
+
+    .section-kicker {
+      color: var(--accent-2);
+      font-weight: 900;
+      font-size: .95rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 4vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 0;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin: 0;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(27, 31, 40, .88), rgba(17, 19, 24, .86));
+      box-shadow: var(--shadow);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      min-height: 44px;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .04);
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 800;
+      transition: all .2s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      color: #130802;
+      border-color: rgba(255, 106, 0, .6);
+      background: var(--accent);
+    }
+
+    .split-content {
+      display: none;
+      padding: 24px;
+    }
+
+    .split-content.active {
+      display: block;
+      animation: fadeUp .45s ease both;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .info-box {
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .045);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .info-box h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      color: #fff;
+    }
+
+    .info-box h3 i {
+      color: var(--accent);
+    }
+
+    .rich-list {
+      padding: 0;
+      margin: 12px 0 0;
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+
+    .rich-list li {
+      position: relative;
+      padding-right: 22px;
+      color: #d9dfeb;
+    }
+
+    .rich-list li::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: .78em;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(255, 106, 0, .7);
+    }
+
+    .schedule {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(86px, 1fr));
+      gap: 8px;
+      margin-top: 18px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .day {
+      min-height: 94px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: rgba(255, 255, 255, .045);
+    }
+
+    .day strong,
+    .day span {
+      display: block;
+    }
+
+    .day strong {
+      font-size: .9rem;
+      color: #f7f8fb;
+      margin-bottom: 7px;
+    }
+
+    .day span {
+      color: #f5f7fb;
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .day small {
+      color: rgba(255, 255, 255, .78);
+    }
+
+    .upper { background: linear-gradient(135deg, rgba(55, 162, 255, .28), rgba(55, 162, 255, .08)); }
+    .lower { background: linear-gradient(135deg, rgba(37, 208, 125, .28), rgba(37, 208, 125, .08)); }
+    .push { background: linear-gradient(135deg, rgba(255, 106, 0, .32), rgba(255, 106, 0, .08)); }
+    .pull { background: linear-gradient(135deg, rgba(168, 85, 247, .30), rgba(168, 85, 247, .08)); }
+    .legs { background: linear-gradient(135deg, rgba(255, 209, 102, .28), rgba(255, 209, 102, .08)); }
+    .rest { background: linear-gradient(135deg, rgba(116, 126, 144, .28), rgba(116, 126, 144, .08)); }
+
+    .comparison {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-top: 20px;
+      background: rgba(255, 255, 255, .035);
+    }
+
+    .comparison th,
+    .comparison td {
+      padding: 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .comparison th {
+      color: #120701;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-weight: 900;
+    }
+
+    .comparison td {
+      color: #d8deea;
+    }
+
+    .calculator-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      color: #e8ecf4;
+      font-weight: 800;
+      font-size: .93rem;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 48px;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      background: rgba(4, 5, 8, .45);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: rgba(255, 106, 0, .8);
+      box-shadow: 0 0 0 4px rgba(255, 106, 0, .12);
+    }
+
+    select option {
+      color: #111318;
+    }
+
+    .result-hero {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .metric {
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .09);
+      min-height: 112px;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-bottom: 6px;
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--text);
+      font-size: clamp(1.35rem, 3vw, 2.1rem);
+      line-height: 1.15;
+    }
+
+    .macro-list {
+      display: grid;
+      gap: 15px;
+    }
+
+    .macro-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 7px;
+    }
+
+    .macro-top strong {
+      color: #fff;
+    }
+
+    .macro-top span {
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .bar {
+      height: 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      transition: width 1s cubic-bezier(.2, .8, .2, 1);
+    }
+
+    .bar-fill.protein { background: linear-gradient(90deg, var(--red), #ff8c95); }
+    .bar-fill.carbs { background: linear-gradient(90deg, var(--blue), #7fc8ff); }
+    .bar-fill.fats { background: linear-gradient(90deg, var(--yellow), #ffe6a3); }
+
+    .note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: .93rem;
+      padding: 12px 14px;
+      border-right: 3px solid var(--accent);
+      background: rgba(255, 106, 0, .08);
+      border-radius: 8px 0 0 8px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature {
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .045);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 106, 0, .35);
+      background: rgba(255, 106, 0, .07);
+    }
+
+    .feature i {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      background: rgba(255, 106, 0, .13);
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .feature p {
+      color: var(--muted);
+      margin: 0;
+      font-size: .96rem;
+    }
+
+    .dos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .do-box,
+    .dont-box {
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .045);
+    }
+
+    .do-box h3 { color: var(--green); }
+    .dont-box h3 { color: var(--red); }
+
+    .water-layout {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 22px;
+    }
+
+    .water-bars {
+      display: grid;
+      gap: 16px;
+      padding: 22px;
+    }
+
+    .water-type {
+      display: grid;
+      gap: 8px;
+    }
+
+    .water-label {
+      display: flex;
+      justify-content: space-between;
+      color: #e8ecf4;
+      font-weight: 800;
+    }
+
+    .water-fill {
+      height: 18px;
+      width: var(--w);
+      border-radius: 999px;
+      background: linear-gradient(90deg, #37a2ff, var(--accent));
+      box-shadow: 0 0 20px rgba(55, 162, 255, .24);
+    }
+
+    .peak-week {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .peak-day {
+      min-height: 118px;
+      padding: 15px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .045);
+      border: 1px solid rgba(255, 255, 255, .09);
+    }
+
+    .peak-day strong {
+      display: block;
+      color: var(--accent-2);
+      margin-bottom: 6px;
+    }
+
+    .peak-day span {
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .exercise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .exercise-card {
+      overflow: hidden;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(27, 31, 40, .92), rgba(17, 19, 24, .92));
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .exercise-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 106, 0, .45);
+      box-shadow: 0 26px 70px rgba(255, 106, 0, .12);
+    }
+
+    .exercise-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0d0f14;
+    }
+
+    .exercise-media img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+
+    .exercise-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .exercise-body {
+      padding: 18px;
+    }
+
+    .exercise-body h3 {
+      margin-bottom: 6px;
+      font-size: 1.18rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #ffd7b7;
+      background: rgba(255, 106, 0, .12);
+      border: 1px solid rgba(255, 106, 0, .22);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .video-wrap {
+      margin-top: 14px;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .1);
+      background: #050609;
+    }
+
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .footer {
+      padding: 42px 0;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--line);
+      background: #07080b;
+    }
+
+    .back-top {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 900;
+      width: 46px;
+      height: 46px;
+      border: 1px solid rgba(255, 106, 0, .4);
+      border-radius: 8px;
+      color: #130802;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .back-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .split-grid,
+      .calculator-grid,
+      .water-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .content-grid,
+      .exercise-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .peak-week {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 780px) {
+      :root {
+        --nav-h: 66px;
+      }
+
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: var(--nav-h) 0 auto 0;
+        max-height: calc(100svh - var(--nav-h));
+        overflow-y: auto;
+        display: grid;
+        gap: 4px;
+        padding: 16px;
+        background: rgba(9, 10, 13, .96);
+        border-bottom: 1px solid var(--line);
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+        transition: transform .28s ease, opacity .28s ease;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-links a {
+        min-height: 46px;
+        justify-content: flex-start;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: calc(var(--nav-h) + 42px);
+      }
+
+      .hero-stats,
+      .result-hero,
+      .content-grid,
+      .dos-grid,
+      .exercise-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .coach-card {
+        transform: none;
+      }
+
+      .comparison {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 24px, 1160px);
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .split-content,
+      .panel,
+      .water-bars {
+        padding: 16px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .peak-week {
+        grid-template-columns: 1fr;
+      }
+
+      .schedule {
+        grid-template-columns: repeat(7, 112px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="العودة إلى البداية">
+        <i class="fa-solid fa-dumbbell"></i>
+        <span>نظام القوة الذكي</span>
+      </a>
+      <button class="hamburger" id="menuBtn" aria-label="فتح القائمة" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#splits">أنظمة التدريب</a></li>
+        <li><a href="#calculator">حاسبة السعرات</a></li>
+        <li><a href="#shredding">التنشيف</a></li>
+        <li><a href="#water">احتباس الماء</a></li>
+        <li><a href="#exercises">التمارين</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow"><i class="fa-solid fa-fire"></i> تدريب علمي، تغذية محسوبة، نتائج قابلة للقياس</div>
+        <h1>ابنِ جسمًا أقوى بذكاء: <span class="accent">خطة تدريب وتغذية</span> تفهم هدفك.</h1>
+        <p class="hero-copy">اختر نظامك التدريبي، احسب احتياجك من السعرات والماكروز، وتعلّم كيف تنشّف الدهون مع الحفاظ على العضلات والتحكم في احتباس الماء قبل المناسبات أو التصوير.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#calculator"><i class="fa-solid fa-calculator"></i> احسب خطتك الآن</a>
+          <a class="btn btn-ghost" href="#splits"><i class="fa-solid fa-layer-group"></i> قارن أنظمة التدريب</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>2</strong><span>أنظمة تقسيم رئيسية مع جداول أسبوعية</span></div>
+          <div class="stat"><strong>6</strong><span>تمارين قوة أساسية بفيديوهات شرح</span></div>
+          <div class="stat"><strong>4</strong><span>خطوات واضحة للتنشيف بدون خسارة عضلية</span></div>
+        </div>
+      </div>
+      <aside class="coach-card reveal">
+        <h2>قاعدة البداية</h2>
+        <p>أفضل برنامج ليس الأكثر تعقيدًا؛ الأفضل هو ما تستطيع الالتزام به، زيادة أوزانه تدريجيًا، والتعافي منه جيدًا.</p>
+        <ul class="coach-list">
+          <li><i class="fa-solid fa-chart-line"></i><span>استهدف زيادة صغيرة في الوزن أو التكرارات كل أسبوعين عندما تكون التقنية ثابتة.</span></li>
+          <li><i class="fa-solid fa-bed"></i><span>النوم 7-9 ساعات يرفع جودة الأداء ويقلل الجوع أثناء التنشيف.</span></li>
+          <li><i class="fa-solid fa-utensils"></i><span>التغذية ليست عقابًا: بروتين كاف، سعرات مناسبة، وألياف وماء يوميًا.</span></li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="splits">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">01 / تقسيم التدريب</span>
+          <h2>اختيار النظام الصحيح يحدد سرعة التقدم والتعافي.</h2>
+          <p>الهدف من التقسيم ليس فقط ترتيب الأيام، بل توزيع الجهد بحيث يحصل كل عضل على حجم تدريبي كاف مع وقت تعافٍ يسمح بالقوة والنمو.</p>
+        </div>
+
+        <div class="tabs reveal" role="tablist" aria-label="أنظمة التقسيم">
+          <button class="tab-btn active" data-tab="upperLower" type="button">Upper / Lower</button>
+          <button class="tab-btn" data-tab="ppl" type="button">Push / Pull / Legs</button>
+          <button class="tab-btn" data-tab="compare" type="button">جدول المقارنة</button>
+        </div>
+
+        <div class="panel reveal">
+          <article class="split-content active" id="upperLower">
+            <div class="split-grid">
+              <div class="info-box">
+                <h3><i class="fa-solid fa-arrow-up-wide-short"></i> شرح النظام</h3>
+                <p>نظام Upper/Lower يقسم الجسم إلى يوم علوي ويوم سفلي، وغالبًا يُنفذ 4 أيام أسبوعيًا. ممتاز للمبتدئ الجاد والمتوسط لأنه يعطي كل عضلة تكرارًا تدريبيًا مرتين أسبوعيًا بدون إنهاك مفرط.</p>
+                <ul class="rich-list">
+                  <li>الحجم المناسب: 10-16 مجموعة أسبوعيًا لكل عضلة كبيرة.</li>
+                  <li>الراحة بين أيام العضلة نفسها: 48-72 ساعة.</li>
+                  <li>أفضل استخدام: بناء قوة عامة وتحسين التقنية في التمارين المركبة.</li>
+                </ul>
+              </div>
+              <div class="info-box">
+                <h3><i class="fa-solid fa-list-check"></i> قائمة تمارين لكل يوم</h3>
+                <ul class="rich-list">
+                  <li><strong>Upper:</strong> بنش برس، بار رو، أوفرهيد برس، سحب علوي، رفرفة جانبية، بايسبس، ترايسبس.</li>
+                  <li><strong>Lower:</strong> سكوات، رومانيان ديدلفت، ليج برس، لانجز، ليج كيرل، سمانة، كور.</li>
+                  <li><strong>الشدة:</strong> اترك 1-3 تكرارات في الاحتياط لمعظم المجموعات.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="schedule" aria-label="جدول Upper Lower الأسبوعي">
+              <div class="day upper"><strong>السبت</strong><span>علوي</span><small>قوة + دفع/سحب</small></div>
+              <div class="day lower"><strong>الأحد</strong><span>سفلي</span><small>سكوات + خلفية</small></div>
+              <div class="day rest"><strong>الإثنين</strong><span>راحة</span><small>مشي خفيف</small></div>
+              <div class="day upper"><strong>الثلاثاء</strong><span>علوي</span><small>حجم عضلي</small></div>
+              <div class="day lower"><strong>الأربعاء</strong><span>سفلي</span><small>حجم + كور</small></div>
+              <div class="day rest"><strong>الخميس</strong><span>راحة</span><small>إطالة ونوم</small></div>
+              <div class="day rest"><strong>الجمعة</strong><span>نشاط خفيف</span><small>خطوات 7-10 آلاف</small></div>
+            </div>
+          </article>
+
+          <article class="split-content" id="ppl">
+            <div class="split-grid">
+              <div class="info-box">
+                <h3><i class="fa-solid fa-people-arrows"></i> شرح النظام</h3>
+                <p>نظام Push/Pull/Legs يقسم التدريب حسب نمط الحركة: دفع، سحب، أرجل. عند تنفيذه 5-6 أيام أسبوعيًا يعطي حجمًا أعلى وتخصصًا أكبر، لذلك يناسب غالبًا المتوسط والمتقدم ممن لديهم تعافٍ جيد.</p>
+                <ul class="rich-list">
+                  <li><strong>Push:</strong> صدر، كتف أمامي/جانبي، ترايسبس.</li>
+                  <li><strong>Pull:</strong> ظهر، كتف خلفي، بايسبس.</li>
+                  <li><strong>Legs:</strong> كواد، هامسترنج، جلوتس، سمانة، كور.</li>
+                </ul>
+              </div>
+              <div class="info-box">
+                <h3><i class="fa-solid fa-calendar-days"></i> جدول أسبوعي عملي</h3>
+                <ul class="rich-list">
+                  <li>نسخة 6 أيام: Push / Pull / Legs ثم تكرارها، ويوم راحة كامل.</li>
+                  <li>نسخة 5 أيام: Push / Pull / Legs / راحة / Upper خفيف / Lower خفيف.</li>
+                  <li>راقب المفاصل: ألم الكتف أو الكوع المتكرر يعني أن الحجم أو التقنية يحتاجان تعديلًا.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="schedule" aria-label="جدول Push Pull Legs الأسبوعي">
+              <div class="day push"><strong>السبت</strong><span>Push</span><small>صدر + كتف + ترايسبس</small></div>
+              <div class="day pull"><strong>الأحد</strong><span>Pull</span><small>ظهر + بايسبس</small></div>
+              <div class="day legs"><strong>الإثنين</strong><span>Legs</span><small>سكوات + خلفية</small></div>
+              <div class="day push"><strong>الثلاثاء</strong><span>Push</span><small>حجم عضلي</small></div>
+              <div class="day pull"><strong>الأربعاء</strong><span>Pull</span><small>سحب أفقي/رأسي</small></div>
+              <div class="day legs"><strong>الخميس</strong><span>Legs</span><small>رومانيان + سمانة</small></div>
+              <div class="day rest"><strong>الجمعة</strong><span>راحة</span><small>تعافٍ كامل</small></div>
+            </div>
+          </article>
+
+          <article class="split-content" id="compare">
+            <table class="comparison" aria-label="مقارنة بين أنظمة التدريب">
+              <thead>
+                <tr>
+                  <th>النظام</th>
+                  <th>عدد الأيام</th>
+                  <th>نقطة القوة</th>
+                  <th>المناسب للمستوى</th>
+                  <th>ملاحظات تطبيقية</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Upper / Lower</td>
+                  <td>4 أيام</td>
+                  <td>تكرار جيد لكل عضلة مع تعافٍ ممتاز</td>
+                  <td>مبتدئ جاد، متوسط، ومتقدم مشغول</td>
+                  <td>ابدأ به إذا كنت تريد نتائج واضحة بدون تدريب 6 أيام.</td>
+                </tr>
+                <tr>
+                  <td>Push / Pull / Legs</td>
+                  <td>5-6 أيام</td>
+                  <td>حجم تدريبي أعلى وتخصص أكبر لكل مجموعة عضلية</td>
+                  <td>متوسط ومتقدم؛ لا يُفضّل للمبتدئ جدًا</td>
+                  <td>ممتاز للضخامة بشرط نوم وسعرات وتعافٍ كافٍ.</td>
+                </tr>
+                <tr>
+                  <td>Full Body</td>
+                  <td>3 أيام</td>
+                  <td>تعلم التقنية بسرعة وتكرار عالٍ للحركات الأساسية</td>
+                  <td>مبتدئ أو عائد بعد انقطاع</td>
+                  <td>بديل ممتاز لأول 8-12 أسبوعًا قبل الانتقال لتقسيم أعلى.</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">02 / حاسبة السعرات</span>
+          <h2>احسب BMR و TDEE والماكروز حسب هدفك.</h2>
+          <p>تستخدم الحاسبة معادلة Mifflin-St Jeor، وهي من أكثر المعادلات استخدامًا لتقدير معدل الأيض الأساسي. النتائج تقديرية وتحتاج متابعة الوزن والمقاسات لتعديلها.</p>
+        </div>
+
+        <div class="calculator-grid">
+          <form class="panel reveal" id="calorieForm" aria-label="حاسبة السعرات">
+            <div class="form-grid" style="padding: 22px;">
+              <div class="field">
+                <label for="gender">الجنس</label>
+                <select id="gender">
+                  <option value="male">ذكر</option>
+                  <option value="female">أنثى</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="goal">الهدف</label>
+                <select id="goal">
+                  <option value="maintenance">ثبات الوزن</option>
+                  <option value="cut">تنشيف</option>
+                  <option value="bulk">زيادة عضلية</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="age">العمر</label>
+                <input id="age" type="number" min="13" max="85" value="28" />
+              </div>
+              <div class="field">
+                <label for="weight">الوزن بالكيلو</label>
+                <input id="weight" type="number" min="35" max="220" step="0.1" value="80" />
+              </div>
+              <div class="field">
+                <label for="height">الطول بالسنتيمتر</label>
+                <input id="height" type="number" min="120" max="230" value="178" />
+              </div>
+              <div class="field">
+                <label for="activity">مستوى النشاط</label>
+                <select id="activity">
+                  <option value="1.2">قليل الحركة</option>
+                  <option value="1.375">تمرين خفيف 1-3 أيام</option>
+                  <option value="1.55" selected>تمرين متوسط 3-5 أيام</option>
+                  <option value="1.725">تمرين قوي 6 أيام</option>
+                  <option value="1.9">نشاط عالٍ جدًا</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <aside class="panel reveal" style="padding: 22px;">
+            <div class="result-hero">
+              <div class="metric">
+                <span>BMR</span>
+                <strong id="bmrResult">0</strong>
+              </div>
+              <div class="metric">
+                <span>TDEE</span>
+                <strong id="tdeeResult">0</strong>
+              </div>
+              <div class="metric">
+                <span>سعرات الهدف</span>
+                <strong id="goalCalories">0</strong>
+              </div>
+            </div>
+            <div class="macro-list">
+              <div class="macro">
+                <div class="macro-top"><strong>البروتين</strong><span id="proteinText">0 جم</span></div>
+                <div class="bar"><div class="bar-fill protein" id="proteinBar"></div></div>
+              </div>
+              <div class="macro">
+                <div class="macro-top"><strong>الكاربوهيدرات</strong><span id="carbsText">0 جم</span></div>
+                <div class="bar"><div class="bar-fill carbs" id="carbsBar"></div></div>
+              </div>
+              <div class="macro">
+                <div class="macro-top"><strong>الدهون</strong><span id="fatsText">0 جم</span></div>
+                <div class="bar"><div class="bar-fill fats" id="fatsBar"></div></div>
+              </div>
+            </div>
+            <p class="note" id="calcNote">ابدأ بهذه الأرقام لمدة أسبوعين، ثم عدّل 100-150 سعرة حسب اتجاه الوزن والأداء.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="shredding">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">03 / التنشيف بلا خسارة عضلية</span>
+          <h2>اخسر الدهون بهدوء، واحتفظ بالقوة قدر الإمكان.</h2>
+          <p>التنشيف الناجح ليس تجويعًا. هو عجز سعرات مضبوط، بروتين مرتفع، واستمرار في تدريب المقاومة مع إدارة التعب.</p>
+        </div>
+
+        <div class="content-grid">
+          <div class="feature reveal">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h3>عجز صحي 300-500 سعرة</h3>
+            <p>العجز الأكبر قد يخفض الأداء ويزيد الجوع ويُصعّب الحفاظ على العضلات. الهدف العملي خسارة 0.5-1% من وزن الجسم أسبوعيًا.</p>
+          </div>
+          <div class="feature reveal">
+            <i class="fa-solid fa-drumstick-bite"></i>
+            <h3>بروتين مرتفع</h3>
+            <p>استهدف غالبًا 1.6-2.2 جم بروتين لكل كجم من وزن الجسم يوميًا، ووزعه على 3-5 وجبات لتحسين الشبع والبناء العضلي.</p>
+          </div>
+          <div class="feature reveal">
+            <i class="fa-solid fa-dumbbell"></i>
+            <h3>استمرار المقاومة</h3>
+            <p>الحديد يرسل للجسم رسالة واضحة: هذه العضلات مطلوبة. خفّض الحجم قليلًا عند التعب، لكن حافظ على شدة مناسبة وتقنية نظيفة.</p>
+          </div>
+          <div class="feature reveal">
+            <i class="fa-solid fa-arrow-trend-up"></i>
+            <h3>Progressive Overload</h3>
+            <p>التقدم ليس دائمًا زيادة وزن البار. قد يكون تكرارًا إضافيًا، مجموعة أكثر، مدى حركة أفضل، أو نفس الأداء بوزن جسم أقل.</p>
+          </div>
+          <div class="feature reveal">
+            <i class="fa-solid fa-clock"></i>
+            <h3>توقيت الوجبات</h3>
+            <p>اجعل وجبة قبل التمرين تحتوي كاربًا سهل الهضم وبروتينًا، وبعد التمرين وجبة متوازنة. في أيام الراحة حافظ على البروتين والألياف.</p>
+          </div>
+          <div class="feature reveal">
+            <i class="fa-solid fa-shoe-prints"></i>
+            <h3>الحركة اليومية</h3>
+            <p>الخطوات تساعدك على رفع الصرف بدون إرهاق الجهاز العصبي. ابدأ من متوسطك الحالي وزد تدريجيًا حتى 8-12 ألف خطوة.</p>
+          </div>
+        </div>
+
+        <div class="dos-grid">
+          <div class="do-box reveal">
+            <h3><i class="fa-solid fa-circle-check"></i> افعل</h3>
+            <ul class="rich-list">
+              <li>زن نفسك 3-4 مرات أسبوعيًا وخذ المتوسط.</li>
+              <li>ثبّت الملح والماء والكارب قدر الإمكان لتقرأ الوزن بوضوح.</li>
+              <li>اختر أطعمة عالية الشبع: بطاطس، شوفان، خضار، زبادي يوناني، لحوم قليلة الدهون.</li>
+              <li>خفّض السعرات تدريجيًا إذا توقف النزول لمدة أسبوعين.</li>
+            </ul>
+          </div>
+          <div class="dont-box reveal">
+            <h3><i class="fa-solid fa-circle-xmark"></i> لا تفعل</h3>
+            <ul class="rich-list">
+              <li>لا تبدأ بكارديو يومي عنيف إذا كان نشاطك منخفضًا.</li>
+              <li>لا تخفض الدهون جدًا؛ غالبًا 0.6 جم/كجم حد عملي لكثير من الأشخاص.</li>
+              <li>لا تغيّر البرنامج كل أسبوع؛ قيّم الأداء والوزن أولًا.</li>
+              <li>لا تطارد شكل يوم واحد؛ احتباس الماء قد يخفي نزول الدهون مؤقتًا.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="water">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">04 / احتباس الماء</span>
+          <h2>الماء يتغير أسرع من الدهون، وفهمه يمنع قرارات خاطئة.</h2>
+          <p>ارتفاع الوزن المفاجئ بعد وجبة مالحة أو يوم كارب عالٍ غالبًا ليس دهونًا. الدهون تحتاج فائضًا كبيرًا، أما الماء فيتغير بسرعة مع الصوديوم والكارب والتوتر والنوم.</p>
+        </div>
+
+        <div class="water-layout">
+          <div class="panel reveal" style="padding: 22px;">
+            <div class="content-grid" style="grid-template-columns: repeat(2, 1fr);">
+              <div class="feature">
+                <i class="fa-solid fa-prescription-bottle"></i>
+                <h3>أسباب الاحتباس</h3>
+                <p>ملح مرتفع، كارب أعلى من المعتاد، قلة نوم، ضغط نفسي، التهاب عضلي بعد تمرين جديد، وبعض الأدوية أو الحالات الصحية.</p>
+              </div>
+              <div class="feature">
+                <i class="fa-solid fa-salt-shaker"></i>
+                <h3>استراتيجية الصوديوم</h3>
+                <p>لا تقطع الملح فجأة. الأفضل تثبيته يوميًا، وتقليل الأطعمة المصنعة والصلصات المالحة قبل مناسبة مهمة.</p>
+              </div>
+              <div class="feature">
+                <i class="fa-solid fa-glass-water-droplet"></i>
+                <h3>مفارقة الماء</h3>
+                <p>شرب ماء كافٍ يساعد الجسم على تنظيم السوائل. الجفاف قد يدفع الجسم للاحتفاظ بالماء ويقلل الأداء.</p>
+              </div>
+              <div class="feature">
+                <i class="fa-solid fa-bowl-rice"></i>
+                <h3>الكارب والجليكوجين</h3>
+                <p>كل جرام جليكوجين يرتبط معه تقريبًا 3 جرامات ماء؛ لذلك زيادة الكارب قد ترفع الوزن وتملأ العضلة في الوقت نفسه.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="panel water-bars reveal" aria-label="نسبة الماء التقريبية حسب نوع الجسم">
+            <h3>نسبة الماء التقريبية بالجسم</h3>
+            <div class="water-type">
+              <div class="water-label"><span>رياضي قليل الدهون</span><span>60-65%</span></div>
+              <div class="bar"><div class="water-fill" style="--w: 92%;"></div></div>
+            </div>
+            <div class="water-type">
+              <div class="water-label"><span>متوسط النشاط</span><span>55-60%</span></div>
+              <div class="bar"><div class="water-fill" style="--w: 80%;"></div></div>
+            </div>
+            <div class="water-type">
+              <div class="water-label"><span>دهون أعلى</span><span>45-55%</span></div>
+              <div class="bar"><div class="water-fill" style="--w: 66%;"></div></div>
+            </div>
+            <p class="note">هذه نسب عامة وليست تشخيصًا طبيًا. الاحتباس الشديد أو تورم الأطراف يحتاج تقييمًا طبيًا.</p>
+          </aside>
+        </div>
+
+        <div class="peak-week reveal">
+          <div class="peak-day"><strong>قبل 7-5 أيام</strong><span>ثبّت الماء والملح، ولا تدخل أطعمة جديدة، واجعل التدريب معروفًا للجسم.</span></div>
+          <div class="peak-day"><strong>قبل 4-3 أيام</strong><span>خفف حجم التمرين قليلًا لتقليل الالتهاب العضلي، وراقب الهضم.</span></div>
+          <div class="peak-day"><strong>قبل 2 يوم</strong><span>لا تقطع الماء. اجعل الكارب مناسبًا للامتلاء بدون انتفاخ.</span></div>
+          <div class="peak-day"><strong>يوم المناسبة</strong><span>وجبات صغيرة سهلة الهضم، ملح معتدل، ومضخة خفيفة بدون إنهاك.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="exercises">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">05 / مكتبة التمارين</span>
+          <h2>ست حركات أساسية تبني أغلب القوة والكتلة العضلية.</h2>
+          <p>ابدأ بتقنية جيدة ومدى حركة مناسب. أوقف التمرين عند ألم مفصلي حاد، واطلب تقييم مدرب مؤهل إذا كنت جديدًا على الرفعات الحرة.</p>
+        </div>
+
+        <div class="exercise-grid">
+          <article class="exercise-card reveal">
+            <div class="exercise-media"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=80" alt="تمرين السكوات بالبار" loading="lazy"></div>
+            <div class="exercise-body">
+              <h3>سكوات / Squat</h3>
+              <div class="tag-row"><span class="tag">كواد</span><span class="tag">جلوتس</span><span class="tag">كور</span></div>
+              <p><strong>الجرعات:</strong> 3-5 مجموعات × 3-8 تكرارات للقوة، أو 8-12 للضخامة.</p>
+              <p><strong>التكنيك:</strong> ثبت القدمين، افتح الركبة باتجاه أصابع القدم، وحافظ على العمود الفقري محايدًا.</p>
+              <div class="video-wrap"><iframe src="https://www.youtube.com/embed/ultWZbUMPL8" title="شرح تمرين السكوات" loading="lazy" allowfullscreen></iframe></div>
+            </div>
+          </article>
+
+          <article class="exercise-card reveal">
+            <div class="exercise-media"><img src="https://images.unsplash.com/photo-1598575468023-06b59e05f918?auto=format&fit=crop&w=900&q=80" alt="تمرين الديدلفت" loading="lazy"></div>
+            <div class="exercise-body">
+              <h3>ديدلفت / Deadlift</h3>
+              <div class="tag-row"><span class="tag">هامسترنج</span><span class="tag">ظهر</span><span class="tag">جلوتس</span></div>
+              <p><strong>الجرعات:</strong> 2-4 مجموعات × 3-6 تكرارات، مع راحة طويلة وتحكم كامل.</p>
+              <p><strong>التكنيك:</strong> قرّب البار من منتصف القدم، شد الظهر، وادفع الأرض بدل سحب البار بالذراعين.</p>
+              <div class="video-wrap"><iframe src="https://www.youtube.com/embed/op9kVnSso6Q" title="شرح تمرين الديدلفت" loading="lazy" allowfullscreen></iframe></div>
+            </div>
+          </article>
+
+          <article class="exercise-card reveal">
+            <div class="exercise-media"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=80" alt="تمرين البنش برس" loading="lazy"></div>
+            <div class="exercise-body">
+              <h3>بنش برس / Bench Press</h3>
+              <div class="tag-row"><span class="tag">صدر</span><span class="tag">ترايسبس</span><span class="tag">كتف أمامي</span></div>
+              <p><strong>الجرعات:</strong> 3-5 مجموعات × 4-10 تكرارات حسب المرحلة والهدف.</p>
+              <p><strong>التكنيك:</strong> اسحب لوحي الكتف للخلف، ثبت القدمين، وانزل بالبار نحو منتصف الصدر بتحكم.</p>
+              <div class="video-wrap"><iframe src="https://www.youtube.com/embed/rT7DgCr-3pg" title="شرح تمرين البنش برس" loading="lazy" allowfullscreen></iframe></div>
+            </div>
+          </article>
+
+          <article class="exercise-card reveal">
+            <div class="exercise-media"><img src="https://images.unsplash.com/photo-1598971639058-ae502425a2a2?auto=format&fit=crop&w=900&q=80" alt="تمرين العقلة" loading="lazy"></div>
+            <div class="exercise-body">
+              <h3>عقلة / Pull-Up</h3>
+              <div class="tag-row"><span class="tag">لاتس</span><span class="tag">بايسبس</span><span class="tag">كتف خلفي</span></div>
+              <p><strong>الجرعات:</strong> 3-5 مجموعات × 5-12 تكرارًا، أو مساعدات مطاطية للمبتدئين.</p>
+              <p><strong>التكنيك:</strong> ابدأ من تعليق كامل، اسحب الصدر نحو البار، وتجنب التأرجح والاندفاع.</p>
+              <div class="video-wrap"><iframe src="https://www.youtube.com/embed/eGo4IYlbE5g" title="شرح تمرين العقلة" loading="lazy" allowfullscreen></iframe></div>
+            </div>
+          </article>
+
+          <article class="exercise-card reveal">
+            <div class="exercise-media"><img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?auto=format&fit=crop&w=900&q=80" alt="تمرين الضغط فوق الرأس" loading="lazy"></div>
+            <div class="exercise-body">
+              <h3>ضغط كتف / Overhead Press</h3>
+              <div class="tag-row"><span class="tag">كتف</span><span class="tag">ترايسبس</span><span class="tag">كور</span></div>
+              <p><strong>الجرعات:</strong> 3-4 مجموعات × 4-8 تكرارات للقوة، أو 8-10 للضخامة.</p>
+              <p><strong>التكنيك:</strong> شد البطن، اجعل البار قريبًا من الوجه، وادفع الرأس للأمام بعد تجاوز البار.</p>
+              <div class="video-wrap"><iframe src="https://www.youtube.com/embed/2yjwXTZQDDI" title="شرح تمرين ضغط الكتف" loading="lazy" allowfullscreen></iframe></div>
+            </div>
+          </article>
+
+          <article class="exercise-card reveal">
+            <div class="exercise-media"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=900&q=80" alt="تمرين الرومانيان ديدلفت" loading="lazy"></div>
+            <div class="exercise-body">
+              <h3>رومانيان ديدلفت / Romanian Deadlift</h3>
+              <div class="tag-row"><span class="tag">هامسترنج</span><span class="tag">جلوتس</span><span class="tag">أسفل الظهر</span></div>
+              <p><strong>الجرعات:</strong> 3-4 مجموعات × 6-12 تكرارًا مع نزول بطيء.</p>
+              <p><strong>التكنيك:</strong> اثنِ الركبة قليلًا، ادفع الحوض للخلف، وحافظ على البار قريبًا من الفخذ والساق.</p>
+              <div class="video-wrap"><iframe src="https://www.youtube.com/embed/jEy_czb3RKA" title="شرح تمرين الرومانيان ديدلفت" loading="lazy" allowfullscreen></iframe></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>المحتوى للتثقيف الرياضي ولا يغني عن استشارة مختص طبي عند وجود إصابة، مرض مزمن، أو تاريخ غذائي خاص.</p>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="العودة للأعلى">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const navAnchors = [...document.querySelectorAll(".nav-links a")];
+    const backTop = document.getElementById("backTop");
+
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      document.body.classList.toggle("menu-open", isOpen);
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      menuBtn.innerHTML = isOpen ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navAnchors.forEach(anchor => {
+      anchor.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        document.body.classList.remove("menu-open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const active = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+        navAnchors.forEach(a => a.classList.remove("active"));
+        if (active) active.classList.add("active");
+      });
+    }, { rootMargin: "-45% 0px -48% 0px" });
+
+    document.querySelectorAll("main section").forEach(section => sectionObserver.observe(section));
+
+    window.addEventListener("scroll", () => {
+      backTop.classList.toggle("show", window.scrollY > 620);
+    }, { passive: true });
+
+    backTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".split-content");
+
+    tabButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        tabButtons.forEach(btn => btn.classList.remove("active"));
+        tabContents.forEach(content => content.classList.remove("active"));
+        button.classList.add("active");
+        document.getElementById(button.dataset.tab).classList.add("active");
+      });
+    });
+
+    const fields = ["gender", "goal", "age", "weight", "height", "activity"].map(id => document.getElementById(id));
+    const resultEls = {
+      bmr: document.getElementById("bmrResult"),
+      tdee: document.getElementById("tdeeResult"),
+      goal: document.getElementById("goalCalories"),
+      proteinText: document.getElementById("proteinText"),
+      carbsText: document.getElementById("carbsText"),
+      fatsText: document.getElementById("fatsText"),
+      proteinBar: document.getElementById("proteinBar"),
+      carbsBar: document.getElementById("carbsBar"),
+      fatsBar: document.getElementById("fatsBar"),
+      note: document.getElementById("calcNote")
+    };
+
+    function round(value) {
+      return Math.round(value).toLocaleString("ar-EG");
+    }
+
+    function calculateCalories() {
+      const gender = document.getElementById("gender").value;
+      const goal = document.getElementById("goal").value;
+      const age = Number(document.getElementById("age").value) || 28;
+      const weight = Number(document.getElementById("weight").value) || 80;
+      const height = Number(document.getElementById("height").value) || 178;
+      const activity = Number(document.getElementById("activity").value) || 1.55;
+
+      const sexConstant = gender === "male" ? 5 : -161;
+      const bmr = (10 * weight) + (6.25 * height) - (5 * age) + sexConstant;
+      const tdee = bmr * activity;
+      const goalCalories = goal === "cut" ? tdee - 400 : goal === "bulk" ? tdee + 250 : tdee;
+
+      const proteinPerKg = goal === "cut" ? 2.1 : goal === "bulk" ? 1.8 : 1.9;
+      const fatPerKg = goal === "cut" ? 0.7 : 0.8;
+      const protein = weight * proteinPerKg;
+      const fats = weight * fatPerKg;
+      const remainingCalories = Math.max(goalCalories - (protein * 4) - (fats * 9), goalCalories * .25);
+      const carbs = remainingCalories / 4;
+
+      const proteinCalories = protein * 4;
+      const carbsCalories = carbs * 4;
+      const fatCalories = fats * 9;
+      const totalMacroCalories = proteinCalories + carbsCalories + fatCalories;
+
+      resultEls.bmr.textContent = `${round(bmr)} سعرة`;
+      resultEls.tdee.textContent = `${round(tdee)} سعرة`;
+      resultEls.goal.textContent = `${round(goalCalories)} سعرة`;
+      resultEls.proteinText.textContent = `${round(protein)} جم - ${Math.round((proteinCalories / totalMacroCalories) * 100)}%`;
+      resultEls.carbsText.textContent = `${round(carbs)} جم - ${Math.round((carbsCalories / totalMacroCalories) * 100)}%`;
+      resultEls.fatsText.textContent = `${round(fats)} جم - ${Math.round((fatCalories / totalMacroCalories) * 100)}%`;
+
+      requestAnimationFrame(() => {
+        resultEls.proteinBar.style.width = `${Math.round((proteinCalories / totalMacroCalories) * 100)}%`;
+        resultEls.carbsBar.style.width = `${Math.round((carbsCalories / totalMacroCalories) * 100)}%`;
+        resultEls.fatsBar.style.width = `${Math.round((fatCalories / totalMacroCalories) * 100)}%`;
+      });
+
+      const notes = {
+        cut: "للتنشيف: راقب القوة والنوم. إذا خسرت أكثر من 1% من وزنك أسبوعيًا، قد يكون العجز كبيرًا.",
+        bulk: "للزيادة العضلية: فائض صغير يقلل زيادة الدهون. استهدف صعودًا بطيئًا في الوزن والأداء.",
+        maintenance: "للثبات: هذه السعرات مناسبة لإعادة تركيب الجسم عند الالتزام بالبروتين والتدريب التدريجي."
+      };
+      resultEls.note.textContent = notes[goal];
+    }
+
+    fields.forEach(field => field.addEventListener("input", calculateCalories));
+    fields.forEach(field => field.addEventListener("change", calculateCalories));
+    calculateCalories();
+  </script>
+</body>
+</html>
